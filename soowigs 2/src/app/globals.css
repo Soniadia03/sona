@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-jost: 'Jost', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-jost);
+  background: #ffffff;
+  color: #4a3030;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f9f3ee; }
+::-webkit-scrollbar-thumb { background: #c9a96e; border-radius: 3px; }
+
+/* Cart drawer animation */
+.cart-drawer {
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Product card hover */
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(42, 26, 26, 0.12);
+}
+
+/* Animate on scroll */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@layer components {
+  .btn-dark {
+    @apply bg-chocolate text-white px-10 py-4 text-xs tracking-widest uppercase font-medium font-sans transition-all duration-200 hover:bg-rose-dark hover:-translate-y-0.5 inline-block;
+  }
+  .btn-outline {
+    @apply bg-transparent text-chocolate border-2 border-chocolate px-10 py-4 text-xs tracking-widest uppercase font-medium font-sans transition-all duration-200 hover:bg-chocolate hover:text-white inline-block;
+  }
+  .section-label {
+    @apply text-gold text-xs tracking-[4px] uppercase block mb-3;
+  }
+  .section-title {
+    @apply font-serif text-4xl md:text-5xl font-light text-chocolate leading-tight mb-4;
+  }
+}
